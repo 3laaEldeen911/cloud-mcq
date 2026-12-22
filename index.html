@@ -195,6 +195,7 @@ function render(){
   const right=Object.entries(S.picked).filter(([id,k])=>DATA.find(d=>d.id==id)&&DATA.find(d=>d.id==id).a===k).length;
   document.getElementById('pos').textContent='سؤال '+(S.i+1)+' من '+a.length;
   document.getElementById('stats').textContent='جاوبت '+answered+' · صح '+right+' · غلط '+S.wrong.size;
+  document.getElementById('fwrong').textContent='الغلط: '+S.wrong.size;
   document.getElementById('barfill').style.width=((S.i+1)/a.length*100)+'%';
   document.getElementById('prev').disabled=S.i===0;
   document.getElementById('next').disabled=S.i>=a.length-1;
