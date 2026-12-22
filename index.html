@@ -64,7 +64,12 @@ main{max-width:760px;margin:0 auto;padding:12px 10px 90px}
 .empty{font-size:13px;color:#64748b;padding:6px 0}
 footer{max-width:760px;margin:0 auto;padding:0 12px 26px;font-size:11.5px;color:#64748b;text-align:center;line-height:1.7}
 kbd{background:#e2e8f0;border-radius:4px;padding:1px 5px;font-family:ui-monospace,monospace;font-size:11px}
-@media (max-width:380px){.stem-ar{font-size:16px}.opt .ar{font-size:14.5px}}
+@media (max-width:560px){
+  .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  select,.fbtn{width:100%}
+  .stem-ar{font-size:16px}
+}
+@media (max-width:380px){.opt .ar{font-size:14.5px}.ttl{font-size:14px}}
 </style>
 </head>
 <body>
@@ -102,7 +107,7 @@ kbd{background:#e2e8f0;border-radius:4px;padding:1px 5px;font-family:ui-monospac
     <div class="ans" id="ans" hidden></div>
   </section>
   <section class="wpanel" id="wpanel" hidden>
-    <h3>الأسئلة الغلط</h3>
+    <h3>الأسئلة الغلط <button class="fbtn" id="wclear" style="float:left;background:#fff;color:#b42318;border-color:#f3b9b2">مسح</button></h3>
     <div id="wlist"></div>
   </section>
 </main>
@@ -193,7 +198,7 @@ function render(){
   document.getElementById('barfill').style.width=((S.i+1)/a.length*100)+'%';
   document.getElementById('prev').disabled=S.i===0;
   document.getElementById('next').disabled=S.i>=a.length-1;
-  document.getElementById('wpanel').hidden = !(S.wrong.size && document.getElementById('fwrong').classList.contains('on'));
+  document.getElementById('wpanel').hidden = !S.wrong.size;
   renderWrong();
   save();
 }
@@ -231,6 +236,7 @@ document.getElementById('fprio').onchange=e=>{S.prio=e.target.value;S.i=0;render
 document.getElementById('fmode').onclick=()=>{S.mode=S.mode==='review'?'test':'review';renderFilters();render();};
 document.getElementById('fwrong').onclick=e=>{const on=e.target.classList.toggle('on');if(on){S.prio='wrong';S.i=0;renderFilters();render();}else{S.prio='high';S.i=0;renderFilters();render();}};
 document.getElementById('reveal').onclick=revealToggle;
+document.getElementById('wclear').onclick=()=>{S.wrong.clear();S.picked={};save();renderFilters();render();};
 document.getElementById('next').onclick=()=>move(1);
 document.getElementById('prev').onclick=()=>move(-1);
 
