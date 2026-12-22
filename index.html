@@ -57,7 +57,8 @@ main{max-width:760px;margin:0 auto;padding:12px 10px 90px}
 .ans.bad{background:#fdf1ef;border-color:#f3b9b2}
 .ans.bad .hd{color:#8f1d13}
 .wpanel{background:#fff;border-radius:16px;padding:12px;margin-top:12px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
-.wpanel h3{margin:0 0 8px;font-size:15px;color:#0f2740}
+.wpanel h3{margin:0 0 8px;font-size:15px;color:#0f2740;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#wclear{width:auto;padding:5px 12px;font-size:12px;border-radius:8px;background:#fff;color:#b42318;border:1.5px solid #f3b9b2}
 .witem{display:flex;gap:8px;padding:8px 0;border-top:1px solid #eef2f7;font-size:13.5px;cursor:pointer}
 .witem:first-of-type{border-top:0}
 .witem .n{color:#b42318;font-weight:700}
@@ -107,7 +108,7 @@ kbd{background:#e2e8f0;border-radius:4px;padding:1px 5px;font-family:ui-monospac
     <div class="ans" id="ans" hidden></div>
   </section>
   <section class="wpanel" id="wpanel" hidden>
-    <h3>الأسئلة الغلط <button class="fbtn" id="wclear" style="float:left;background:#fff;color:#b42318;border-color:#f3b9b2">مسح</button></h3>
+    <h3>الأسئلة الغلط <button class="fbtn" id="wclear" >مسح</button></h3>
     <div id="wlist"></div>
   </section>
 </main>
